@@ -15,13 +15,20 @@
     "environment": "*",
     "entrypoints": {
         "main": [
-            "fr.madu59.moddedfix.ModdedFix"
+            "fr.madu59.${mod_id}.IrisExtraFabric"
+        ],
+        "modmenu": [
+            "fr.madu59.${mod_id}.config.configscreen.ModMenuIntegration"
+        ],
+        "sodium:config_api_user": [
+            "fr.madu59.${mod_id}.config.configscreen.SodiumIntegration"
         ]
     },
     "mixins": [
         "${mod_id}.mixins.json",
         "${mod_id}.fabric.mixins.json"
     ],
+    "accessWidener": "${mod_id}.accesswidener",
     "depends": {
         "fabricloader": ">=${fabric_loader_version}",
         "fabric-api": "*",

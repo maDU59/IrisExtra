@@ -1,0 +1,21 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "fr.madu59.irisextra.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "plugin": "fr.madu59.irisextra.IrisExtraMixinPlugin",
+  "mixins": [
+  ],
+  "client": [
+    "compat.iris.culling.ShadowRendererMixin",
+    "compat.iris.culling.GlCommandEncoderMixin"
+  ],
+  "server": [],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}
+

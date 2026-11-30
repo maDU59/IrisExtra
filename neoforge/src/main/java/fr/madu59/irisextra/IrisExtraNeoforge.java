@@ -14,6 +14,5 @@ public class IrisExtraNeoforge {
 
         // Use NeoForge to bootstrap the Common mod.
         CommonClass.init();
-
     }
 }

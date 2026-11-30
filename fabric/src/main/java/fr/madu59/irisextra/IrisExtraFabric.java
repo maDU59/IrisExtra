@@ -1,6 +1,5 @@
 package fr.madu59.irisextra;
 
-import fr.madu59.irisextra.config.configscreen.ConfigScreenCommandRegistry;
 import net.fabricmc.api.ModInitializer;
 
 public class IrisExtraFabric implements ModInitializer {
@@ -14,6 +13,5 @@ public class IrisExtraFabric implements ModInitializer {
 
         // Use Fabric to bootstrap the Common mod.
         CommonClass.init();
-        ConfigScreenCommandRegistry.registerCommand();
     }
 }

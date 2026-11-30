@@ -11,7 +11,7 @@ public class IrisExtraConfigScreen extends Screen {
     private MyConfigListWidget list;
     private final Screen parent;
 
-    protected IrisExtraConfigScreen(Screen parent) {
+    public IrisExtraConfigScreen(Screen parent) {
         super(Component.literal("Iris Extra configuration screen"));
         this.parent = parent;
     }

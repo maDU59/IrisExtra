@@ -9,7 +9,9 @@
   "client": [
     "compat.iris.culling.ShadowRendererMixin",
     "compat.iris.culling.GlCommandEncoderMixin",
-    "compat.iris.defines.StandardMacrosMixin"
+    "compat.iris.defines.StandardMacrosMixin",
+    "compat.iris.shadowcaching.ShadowRendererMixin",
+    "compat.iris.shadowcaching.IrisRenderingPipelineMixin"
   ],
   "server": [],
   "injectors": {

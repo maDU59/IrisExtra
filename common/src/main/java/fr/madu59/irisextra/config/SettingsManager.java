@@ -38,6 +38,12 @@ public class SettingsManager {
             EMPTY_ACTION
     );
 
+    public static Option<Integer> SHADOW_CACHING_FRAMES = loadOptionWithDefaults("shadow_caching_frames",
+            "config.value.shadow_caching_frames",
+            0,
+            EMPTY_ACTION
+    );
+
     public static void saveSettings() {
         Map<String, String> map = toMap(ALL_OPTIONS.values());
         Set<Runnable> actions = new HashSet<Runnable>();

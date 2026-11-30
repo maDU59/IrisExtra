@@ -3,6 +3,7 @@ package fr.madu59.irisextra.mixin.compat.iris.culling;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import fr.madu59.irisextra.config.SettingsManager;
+import fr.madu59.irisextra.culling.ShadowBackFaceCullingState;
 import net.irisshaders.iris.shadows.ShadowRenderer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -17,6 +18,6 @@ public class ShadowRendererMixin {
             )
     )
     public void irisextra$disableCull(Operation<Void> original) {
-        if(!SettingsManager.SHADOW_BACK_FACE_CULLING.getValue()) original.call();
+        if(SettingsManager.SHADOW_BACK_FACE_CULLING.getValue() == ShadowBackFaceCullingState.DISABLED) original.call();
     }
 }

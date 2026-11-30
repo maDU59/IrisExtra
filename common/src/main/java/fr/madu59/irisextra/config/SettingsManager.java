@@ -5,6 +5,7 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
 
 import fr.madu59.irisextra.Constants;
+import fr.madu59.irisextra.culling.ShadowBackFaceCullingState;
 import fr.madu59.irisextra.platform.Services;
 import net.minecraft.client.Minecraft;
 
@@ -25,9 +26,9 @@ public class SettingsManager {
         Minecraft.getInstance().levelExtractor.allChanged();
     };
 
-    public static Option<Boolean> SHADOW_BACK_FACE_CULLING = loadOptionWithDefaults("shadow_back_face_culling",
+    public static Option<ShadowBackFaceCullingState> SHADOW_BACK_FACE_CULLING = loadOptionWithDefaults("shadow_back_face_culling",
             "config.value.shadow_back_face_culling",
-            false,
+            ShadowBackFaceCullingState.DISABLED,
             EMPTY_ACTION
     );
 
@@ -72,30 +73,35 @@ public class SettingsManager {
             Map<String, String> map = GSON.fromJson(reader, type);
             return map;
         } catch (Exception e) {
-            Constants.LOG.info("[OBE] Config file not found or invalid, using default");
+            Constants.LOG.info("Config file not found or invalid, using default");
             return new HashMap<>();
         }
     }
 
     @SuppressWarnings("unchecked")
     private static <T> T getOptionValue(String key, T defaultValue) {
-        if (loadedSettings == null || !loadedSettings.containsKey(key)) return null;
-        else if (defaultValue instanceof Enum<?> e){
-            return (T) Enum.valueOf(e.getDeclaringClass(), loadedSettings.get(key));
+        try{
+            if (loadedSettings == null || !loadedSettings.containsKey(key)) return null;
+            else if (defaultValue instanceof Enum<?> e){
+                return (T) Enum.valueOf(e.getDeclaringClass(), loadedSettings.get(key));
+            }
+            else if (defaultValue instanceof Float){
+                return (T) Float.valueOf(loadedSettings.get(key));
+            }
+            else if (defaultValue instanceof Double){
+                return (T) Double.valueOf(loadedSettings.get(key));
+            }
+            else if (defaultValue instanceof Integer){
+                return (T) Integer.valueOf(loadedSettings.get(key));
+            }
+            else if (defaultValue instanceof Boolean){
+                return (T) (Boolean) Boolean.parseBoolean(loadedSettings.get(key));
+            }
+            else return null;
+        } catch (Exception e){
+            Constants.LOG.error("Failed to load option value for key: " + key, e);
+            return null;
         }
-        else if (defaultValue instanceof Float){
-            return (T) Float.valueOf(loadedSettings.get(key));
-        }
-        else if (defaultValue instanceof Double){
-            return (T) Double.valueOf(loadedSettings.get(key));
-        }
-        else if (defaultValue instanceof Integer){
-            return (T) Integer.valueOf(loadedSettings.get(key));
-        }
-        else if (defaultValue instanceof Boolean){
-            return (T) (Boolean) Boolean.parseBoolean(loadedSettings.get(key));
-        }
-        else return null;
     }
 
     private static <T> Option<T> loadOptionWithDefaults(String id, String name, T defaultValue, Runnable action) {

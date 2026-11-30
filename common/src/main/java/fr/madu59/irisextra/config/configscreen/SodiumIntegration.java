@@ -1,7 +1,9 @@
 package fr.madu59.irisextra.config.configscreen;
 
+import fr.madu59.irisextra.Constants;
 import fr.madu59.irisextra.config.Option;
 import fr.madu59.irisextra.config.SettingsManager;
+import fr.madu59.irisextra.culling.ShadowBackFaceCullingState;
 import net.caffeinemc.mods.sodium.api.config.ConfigEntryPoint;
 import net.caffeinemc.mods.sodium.api.config.structure.*;
 import net.caffeinemc.mods.sodium.api.util.ColorARGB;
@@ -30,7 +32,7 @@ public class SodiumIntegration implements ConfigEntryPoint {
 
             .addOptionGroup(builder.createOptionGroup()
                 .setName(Component.translatable("irisextra.config.category.general"))
-                .addOption(createBooleanOption(builder, SettingsManager.SHADOW_BACK_FACE_CULLING))
+                .addOption(createEnumOption(builder, SettingsManager.SHADOW_BACK_FACE_CULLING, ShadowBackFaceCullingState.class))
             )
         );
     }
@@ -60,5 +62,16 @@ public class SodiumIntegration implements ConfigEntryPoint {
         .setValueFormatter(ControlValueFormatterImpls.number())
         .setDefaultValue(option.getDefaultValue())
         .setApplyHook(configState -> option.getRunnable());
+    }
+
+    public <T extends Enum<T>> EnumOptionBuilder<T> createEnumOption(ConfigBuilder builder, Option<T> option, Class<T> enumClass){
+        return builder.createEnumOption(Identifier.parse("irisextra:"+option.getId()), enumClass)
+                .setName(Component.translatable(option.getName()))
+                .setTooltip(Component.translatable(option.getDescription()))
+                .setStorageHandler(this.handler)
+                .setBinding(option::setValue, option::getValue)
+                .setDefaultValue(option.getDefaultValue())
+                .setElementNameProvider(value -> Component.translatable(Constants.MOD_ID + ".config.value." + value.toString().toLowerCase()))
+                .setApplyHook(configState -> option.getRunnable());
     }
 }

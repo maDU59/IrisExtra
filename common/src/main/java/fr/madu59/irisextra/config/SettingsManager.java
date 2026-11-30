@@ -32,6 +32,12 @@ public class SettingsManager {
             EMPTY_ACTION
     );
 
+    public static Option<Boolean> CUSTOM_DEFINES = loadOptionWithDefaults("custom_defines",
+            "config.value.custom_defines",
+            false,
+            EMPTY_ACTION
+    );
+
     public static void saveSettings() {
         Map<String, String> map = toMap(ALL_OPTIONS.values());
         Set<Runnable> actions = new HashSet<Runnable>();

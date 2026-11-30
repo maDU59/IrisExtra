@@ -23,7 +23,7 @@ public class IrisExtraConfigScreen extends Screen {
 
         list.category("irisextra.config.category.general").build();
         list.button(SettingsManager.SHADOW_BACK_FACE_CULLING).build();
-
+        list.button(SettingsManager.CUSTOM_DEFINES).build();
 
         Button doneButton = Button.builder(Component.translatable("irisextra.config.done"), b -> {
             this.minecraft.gui.setScreen(this.parent);

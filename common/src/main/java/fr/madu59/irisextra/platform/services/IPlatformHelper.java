@@ -41,4 +41,19 @@ public interface IPlatformHelper {
      * @return The path of the config directory
      */
     Path getConfigDir();
+
+    /**
+     * Gets the version of a mod.
+     *
+     * @param id The ID of the mod.
+     * @return The version of the mod.
+     */
+    String getModVersion(String id);
+
+    /**
+     * Gets the IDs of all loaded mods.
+     *
+     * @return An iterable of all loaded mod IDs.
+     */
+    Iterable<String> getModIds();
 }

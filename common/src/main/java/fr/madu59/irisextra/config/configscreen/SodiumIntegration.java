@@ -33,6 +33,7 @@ public class SodiumIntegration implements ConfigEntryPoint {
             .addOptionGroup(builder.createOptionGroup()
                 .setName(Component.translatable("irisextra.config.category.general"))
                 .addOption(createEnumOption(builder, SettingsManager.SHADOW_BACK_FACE_CULLING, ShadowBackFaceCullingState.class))
+                .addOption(createBooleanOption(builder, SettingsManager.CUSTOM_DEFINES))
             )
         );
     }

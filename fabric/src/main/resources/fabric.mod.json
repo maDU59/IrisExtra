@@ -11,7 +11,7 @@
         "sources": "https://github.com/maDU59/ModdedFix"
     },
     "license": "${license}",
-    "icon": "${mod_id}.png",
+    "icon": "assets/${mod_id}/icon.png",
     "environment": "*",
     "entrypoints": {
         "main": [

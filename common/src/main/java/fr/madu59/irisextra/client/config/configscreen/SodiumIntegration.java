@@ -22,9 +22,6 @@ public class SodiumIntegration {
     public static void registerConfigLate(ConfigBuilder builder) {
         builder.registerOwnModOptions()
         .setIcon(Identifier.parse("irisextra:icon-white.png"))
-        .setColorTheme(builder.createColorTheme().setFullThemeRGB(
-            ColorARGB.pack(191,146,255), ColorARGB.pack(214,185,255), ColorARGB.pack(137,104,184)
-        ))
         .addPage(builder.createOptionPage()
             .setName(Component.translatable("irisextra.config.category.general"))
 

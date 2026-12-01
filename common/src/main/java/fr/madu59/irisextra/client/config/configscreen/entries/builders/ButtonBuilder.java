@@ -1,12 +1,11 @@
-package fr.madu59.irisextra.config.configscreen.entries.builders;
+package fr.madu59.irisextra.client.config.configscreen.entries.builders;
 
 import java.util.function.BooleanSupplier;
 
-import fr.madu59.irisextra.CommonClass;
 import fr.madu59.irisextra.Constants;
-import fr.madu59.irisextra.config.Option;
-import fr.madu59.irisextra.config.configscreen.MyConfigListWidget;
-import fr.madu59.irisextra.config.configscreen.MyConfigListWidget.ButtonEntry;
+import fr.madu59.irisextra.client.config.Option;
+import fr.madu59.irisextra.client.config.configscreen.MyConfigListWidget;
+import fr.madu59.irisextra.client.config.configscreen.MyConfigListWidget.ButtonEntry;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.network.chat.Component;
 

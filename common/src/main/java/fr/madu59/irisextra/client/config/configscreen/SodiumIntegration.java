@@ -1,9 +1,9 @@
-package fr.madu59.irisextra.config.configscreen;
+package fr.madu59.irisextra.client.config.configscreen;
 
 import fr.madu59.irisextra.Constants;
-import fr.madu59.irisextra.config.Option;
-import fr.madu59.irisextra.config.SettingsManager;
-import fr.madu59.irisextra.culling.ShadowBackFaceCullingState;
+import fr.madu59.irisextra.client.config.Option;
+import fr.madu59.irisextra.client.config.SettingsManager;
+import fr.madu59.irisextra.client.culling.ShadowBackFaceCullingState;
 import net.caffeinemc.mods.sodium.api.config.structure.*;
 import net.caffeinemc.mods.sodium.api.util.ColorARGB;
 import net.caffeinemc.mods.sodium.client.gui.options.control.ControlValueFormatterImpls;

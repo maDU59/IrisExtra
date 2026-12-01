@@ -1,7 +1,7 @@
 package fr.madu59.irisextra.mixin.compat.iris.shadowcaching;
 
-import fr.madu59.irisextra.config.SettingsManager;
-import fr.madu59.irisextra.shadowcaching.ShadowCacheAccess;
+import fr.madu59.irisextra.client.config.SettingsManager;
+import fr.madu59.irisextra.client.shadowcaching.ShadowCacheAccess;
 import net.irisshaders.iris.mixin.LevelRendererAccessor;
 import net.irisshaders.iris.shadows.ShadowRenderTargets;
 import net.irisshaders.iris.shadows.ShadowRenderer;

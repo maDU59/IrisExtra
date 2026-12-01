@@ -1,4 +1,4 @@
-package fr.madu59.irisextra.config;
+package fr.madu59.irisextra.client.config;
 
 import net.minecraft.client.resources.language.I18n;
 

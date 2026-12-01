@@ -1,6 +1,6 @@
-package fr.madu59.irisextra.config.configscreen;
+package fr.madu59.irisextra.client.config.configscreen;
 
-import fr.madu59.irisextra.config.SettingsManager;
+import fr.madu59.irisextra.client.config.SettingsManager;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;

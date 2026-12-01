@@ -1,4 +1,4 @@
-package fr.madu59.irisextra.util;
+package fr.madu59.irisextra.client.util;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;

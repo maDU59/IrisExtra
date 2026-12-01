@@ -1,7 +1,7 @@
 package fr.madu59.irisextra.client;
 
 import fr.madu59.irisextra.Constants;
-import fr.madu59.irisextra.config.configscreen.IrisExtraConfigScreen;
+import fr.madu59.irisextra.client.config.configscreen.IrisExtraConfigScreen;
 import net.minecraft.client.Minecraft;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;

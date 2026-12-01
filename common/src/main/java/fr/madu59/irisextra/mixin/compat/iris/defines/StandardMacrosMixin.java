@@ -1,8 +1,8 @@
 package fr.madu59.irisextra.mixin.compat.iris.defines;
 
 import com.google.common.collect.ImmutableList;
-import fr.madu59.irisextra.config.SettingsManager;
-import fr.madu59.irisextra.defines.CustomDefineRegistry;
+import fr.madu59.irisextra.client.config.SettingsManager;
+import fr.madu59.irisextra.client.defines.CustomDefineRegistry;
 import net.irisshaders.iris.gl.shader.StandardMacros;
 import net.irisshaders.iris.helpers.StringPair;
 import org.spongepowered.asm.mixin.Mixin;

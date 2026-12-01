@@ -1,6 +1,6 @@
 package fr.madu59.irisextra.platform;
 
-import fr.madu59.irisextra.defines.CustomDefineRegistry;
+import fr.madu59.irisextra.client.defines.CustomDefineRegistry;
 import fr.madu59.irisextra.platform.services.IPlatformHelper;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.loading.FMLLoader;

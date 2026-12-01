@@ -1,6 +1,5 @@
 package fr.madu59.irisextra.client.config.configscreen;
 
-import fr.madu59.irisextra.config.configscreen.IrisExtraConfigScreen;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.minecraft.client.Minecraft;
 

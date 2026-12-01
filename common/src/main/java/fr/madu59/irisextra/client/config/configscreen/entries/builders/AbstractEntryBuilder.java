@@ -1,8 +1,8 @@
-package fr.madu59.irisextra.config.configscreen.entries.builders;
+package fr.madu59.irisextra.client.config.configscreen.entries.builders;
 
 import java.util.function.BooleanSupplier;
 
-import fr.madu59.irisextra.config.configscreen.MyConfigListWidget;
+import fr.madu59.irisextra.client.config.configscreen.MyConfigListWidget;
 
 public abstract class AbstractEntryBuilder{
     protected MyConfigListWidget parent;

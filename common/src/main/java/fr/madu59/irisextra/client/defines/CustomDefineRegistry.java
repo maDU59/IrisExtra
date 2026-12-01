@@ -1,7 +1,7 @@
-package fr.madu59.irisextra.defines;
+package fr.madu59.irisextra.client.defines;
 
 import fr.madu59.irisextra.platform.Services;
-import fr.madu59.irisextra.util.FormattingUtil;
+import fr.madu59.irisextra.client.util.FormattingUtil;
 
 import java.util.HashMap;
 import java.util.Map;

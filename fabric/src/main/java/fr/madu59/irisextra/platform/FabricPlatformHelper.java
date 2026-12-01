@@ -1,6 +1,6 @@
 package fr.madu59.irisextra.platform;
 
-import fr.madu59.irisextra.defines.CustomDefineRegistry;
+import fr.madu59.irisextra.client.defines.CustomDefineRegistry;
 import fr.madu59.irisextra.platform.services.IPlatformHelper;
 import net.fabricmc.loader.api.FabricLoader;
 

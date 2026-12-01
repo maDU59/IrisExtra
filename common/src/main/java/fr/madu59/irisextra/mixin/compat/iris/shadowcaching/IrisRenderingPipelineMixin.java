@@ -1,7 +1,7 @@
 package fr.madu59.irisextra.mixin.compat.iris.shadowcaching;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import fr.madu59.irisextra.shadowcaching.ShadowCacheAccess;
+import fr.madu59.irisextra.client.shadowcaching.ShadowCacheAccess;
 import net.irisshaders.iris.pipeline.IrisRenderingPipeline;
 import net.irisshaders.iris.shadows.ShadowRenderTargets;
 import net.irisshaders.iris.shadows.ShadowRenderer;

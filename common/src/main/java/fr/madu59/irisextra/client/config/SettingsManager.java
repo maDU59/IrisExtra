@@ -1,11 +1,11 @@
-package fr.madu59.irisextra.config;
+package fr.madu59.irisextra.client.config;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
 
 import fr.madu59.irisextra.Constants;
-import fr.madu59.irisextra.culling.ShadowBackFaceCullingState;
+import fr.madu59.irisextra.client.culling.ShadowBackFaceCullingState;
 import fr.madu59.irisextra.platform.Services;
 import net.minecraft.client.Minecraft;
 

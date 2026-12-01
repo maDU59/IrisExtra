@@ -1,4 +1,4 @@
-package fr.madu59.irisextra.culling;
+package fr.madu59.irisextra.client.culling;
 
 public enum ShadowBackFaceCullingState {
     DISABLED,

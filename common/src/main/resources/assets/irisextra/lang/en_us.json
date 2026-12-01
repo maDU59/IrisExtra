@@ -1,0 +1,14 @@
+{
+  "irisextra.config.category.general": "General",
+  "irisextra.config.done": "Done",
+  "irisextra.config.value.shadow_back_face_culling": "Shadow Back Face Culling",
+  "irisextra.config.value.custom_defines": "Custom Defines",
+  "irisextra.config.value.shadow_caching_frames": "Shadow Caching Frames",
+
+  "irisextra.config.value.true": "Enabled",
+  "irisextra.config.value.false": "Disabled",
+  "irisextra.config.value.disabled": "Disabled",
+  "irisextra.config.value.all": "All",
+  "irisextra.config.value.cutout_terrain_only": "Cutout Terrain Only",
+  "irisextra.config.value.terrain": "Terrain"
+}

@@ -27,19 +27,19 @@ public class SettingsManager {
     };
 
     public static Option<ShadowBackFaceCullingState> SHADOW_BACK_FACE_CULLING = loadOptionWithDefaults("shadow_back_face_culling",
-            "config.value.shadow_back_face_culling",
+            "irisextra.config.value.shadow_back_face_culling",
             ShadowBackFaceCullingState.DISABLED,
             EMPTY_ACTION
     );
 
     public static Option<Boolean> CUSTOM_DEFINES = loadOptionWithDefaults("custom_defines",
-            "config.value.custom_defines",
-            false,
+            "irisextra.config.value.custom_defines",
+            true,
             EMPTY_ACTION
     );
 
     public static Option<Integer> SHADOW_CACHING_FRAMES = loadOptionWithDefaults("shadow_caching_frames",
-            "config.value.shadow_caching_frames",
+            "irisextra.config.value.shadow_caching_frames",
             0,
             EMPTY_ACTION
     );

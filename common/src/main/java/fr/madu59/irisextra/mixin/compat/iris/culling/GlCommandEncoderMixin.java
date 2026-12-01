@@ -26,11 +26,9 @@ public abstract class GlCommandEncoderMixin {
             if (pipeline instanceof IrisRenderingPipeline irisPipeline && ShadowRenderingState.areShadowsCurrentlyBeingRendered()) {
                 GlProgram prog = renderPass.pipeline.program();
                 ShaderMap map = irisPipeline.getShaderMap();
-                if (prog == map.getShader(ShaderKey.SHADOW_SODIUM_TERRAIN_CUTOUT) && cullState != ShadowBackFaceCullingState.ENTITIES_ONLY) {
+                if (prog == map.getShader(ShaderKey.SHADOW_SODIUM_TERRAIN_CUTOUT)) {
                     GlStateManager._enableCull();
-                } else if (prog == map.getShader(ShaderKey.SHADOW_SODIUM_TERRAIN_SOLID) && cullState == ShadowBackFaceCullingState.ALL) {
-                    GlStateManager._enableCull();
-                } else if (prog == map.getShader(ShaderKey.SHADOW_ENTITIES_CUTOUT)) {
+                } else if (prog == map.getShader(ShaderKey.SHADOW_SODIUM_TERRAIN_SOLID) && cullState == ShadowBackFaceCullingState.TERRAIN) {
                     GlStateManager._enableCull();
                 }
             }

@@ -23,7 +23,7 @@ public class IrisExtraConfigScreen extends Screen {
 
         list.category("irisextra.config.category.general").build();
         list.button(SettingsManager.SHADOW_BACK_FACE_CULLING).build();
-        list.button(SettingsManager.CUSTOM_DEFINES).build();
+        list.button(SettingsManager.CUSTOM_DEFINES_AND_UNIFORMS).build();
         list.slider(SettingsManager.SHADOW_CACHING_FRAMES).range(0,8).step(1).build();
 
         Button doneButton = Button.builder(Component.translatable("irisextra.config.done"), b -> {

@@ -18,7 +18,7 @@ public class StandardMacrosMixin {
 
     @Inject(method = "createStandardEnvironmentDefines", at = @At("RETURN"), cancellable = true)
     private static void injectCustomDefines(CallbackInfoReturnable<ImmutableList<StringPair>> cir) {
-        if(!SettingsManager.CUSTOM_DEFINES.getValue()) return;
+        if(!SettingsManager.CUSTOM_DEFINES_AND_UNIFORMS.getValue()) return;
         ImmutableList<StringPair> originalDefines = cir.getReturnValue();
 
         List<StringPair> customDefines = new ArrayList<>(originalDefines);

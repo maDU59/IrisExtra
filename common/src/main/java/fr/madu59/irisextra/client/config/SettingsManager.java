@@ -28,12 +28,12 @@ public class SettingsManager {
 
     public static Option<ShadowBackFaceCullingState> SHADOW_BACK_FACE_CULLING = loadOptionWithDefaults("shadow_back_face_culling",
             "irisextra.config.value.shadow_back_face_culling",
-            ShadowBackFaceCullingState.DISABLED,
+            ShadowBackFaceCullingState.CUTOUT_TERRAIN_ONLY,
             EMPTY_ACTION
     );
 
-    public static Option<Boolean> CUSTOM_DEFINES = loadOptionWithDefaults("custom_defines",
-            "irisextra.config.value.custom_defines",
+    public static Option<Boolean> CUSTOM_DEFINES_AND_UNIFORMS = loadOptionWithDefaults("custom_defines_and_uniforms",
+            "irisextra.config.value.custom_defines_and_uniforms",
             true,
             EMPTY_ACTION
     );

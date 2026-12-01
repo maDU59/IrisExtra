@@ -1,5 +1,6 @@
 package fr.madu59.irisextra.mixin.compat.iris.uniforms;
 
+import fr.madu59.irisextra.client.config.SettingsManager;
 import fr.madu59.irisextra.client.uniforms.CustomUniformRegistry;
 import net.irisshaders.iris.gl.uniform.UniformHolder;
 import net.irisshaders.iris.shaderpack.IdMap;
@@ -15,6 +16,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class CommonUniformsMixin {
     @Inject(method = "addNonDynamicUniforms", at = @At("RETURN"))
     private static void uniforms$register(UniformHolder uniforms, IdMap idMap, PackDirectives directives, FrameUpdateNotifier updateNotifier, CallbackInfo ci) {
-        CustomUniformRegistry.applyTo(uniforms);
+        if(SettingsManager.CUSTOM_DEFINES_AND_UNIFORMS.getValue()) CustomUniformRegistry.applyTo(uniforms);
     }
 }

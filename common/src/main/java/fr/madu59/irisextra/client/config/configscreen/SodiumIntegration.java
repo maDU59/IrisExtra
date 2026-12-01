@@ -5,7 +5,6 @@ import fr.madu59.irisextra.client.config.Option;
 import fr.madu59.irisextra.client.config.SettingsManager;
 import fr.madu59.irisextra.client.culling.ShadowBackFaceCullingState;
 import net.caffeinemc.mods.sodium.api.config.structure.*;
-import net.caffeinemc.mods.sodium.api.util.ColorARGB;
 import net.caffeinemc.mods.sodium.client.gui.options.control.ControlValueFormatterImpls;
 import net.minecraft.network.chat.Component;
 import net.caffeinemc.mods.sodium.api.config.StorageEventHandler;
@@ -28,7 +27,7 @@ public class SodiumIntegration {
             .addOptionGroup(builder.createOptionGroup()
                 .setName(Component.translatable("irisextra.config.category.general"))
                 .addOption(createEnumOption(builder, SettingsManager.SHADOW_BACK_FACE_CULLING, ShadowBackFaceCullingState.class))
-                .addOption(createBooleanOption(builder, SettingsManager.CUSTOM_DEFINES))
+                .addOption(createBooleanOption(builder, SettingsManager.CUSTOM_DEFINES_AND_UNIFORMS))
                 .addOption(createIntegerOption(builder, SettingsManager.SHADOW_CACHING_FRAMES, 0, 8, 1))
             )
         );

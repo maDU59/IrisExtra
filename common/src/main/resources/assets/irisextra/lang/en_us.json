@@ -2,7 +2,7 @@
   "irisextra.config.category.general": "General",
   "irisextra.config.done": "Done",
   "irisextra.config.value.shadow_back_face_culling": "Shadow Back Face Culling",
-  "irisextra.config.value.custom_defines": "Custom Defines",
+  "irisextra.config.value.custom_defines_and_uniforms": "Custom Defines And Uniforms",
   "irisextra.config.value.shadow_caching_frames": "Shadow Caching Frames",
 
   "irisextra.config.value.true": "Enabled",

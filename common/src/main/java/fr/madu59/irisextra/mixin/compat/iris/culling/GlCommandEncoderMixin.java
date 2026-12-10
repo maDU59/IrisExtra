@@ -18,20 +18,20 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(targets = "com.mojang.renderpearl.backend.opengl.GlCommandEncoder", remap = false)
 public abstract class GlCommandEncoderMixin {
-    @Inject(method = "setupDraw", at = @At("RETURN"))
-    private void shadowCull$apply(GlRenderPass renderPass, CallbackInfo ci) {
-        ShadowBackFaceCullingState cullState = SettingsManager.SHADOW_BACK_FACE_CULLING.getValue();
-        if (ShadowRenderingState.areShadowsCurrentlyBeingRendered() && cullState != ShadowBackFaceCullingState.DISABLED) {
-            WorldRenderingPipeline pipeline = Iris.getPipelineManager().getPipelineNullable();
-            if (pipeline instanceof IrisRenderingPipeline irisPipeline && ShadowRenderingState.areShadowsCurrentlyBeingRendered()) {
-                GlProgram prog = renderPass.pipeline.program();
-                ShaderMap map = irisPipeline.getShaderMap();
-                if (prog == map.getShader(ShaderKey.SHADOW_SODIUM_TERRAIN_CUTOUT)) {
-                    GlStateManager._enableCull();
-                } else if (prog == map.getShader(ShaderKey.SHADOW_SODIUM_TERRAIN_SOLID) && cullState == ShadowBackFaceCullingState.TERRAIN) {
-                    GlStateManager._enableCull();
-                }
-            }
-        }
-    }
+//    @Inject(method = "setupDraw", at = @At("RETURN"))
+//    private void shadowCull$apply(GlRenderPass renderPass, CallbackInfo ci) {
+//        ShadowBackFaceCullingState cullState = SettingsManager.SHADOW_BACK_FACE_CULLING.getValue();
+//        if (ShadowRenderingState.areShadowsCurrentlyBeingRendered() && cullState != ShadowBackFaceCullingState.DISABLED) {
+//            WorldRenderingPipeline pipeline = Iris.getPipelineManager().getPipelineNullable();
+//            if (pipeline instanceof IrisRenderingPipeline irisPipeline && ShadowRenderingState.areShadowsCurrentlyBeingRendered()) {
+//                GlProgram prog = renderPass.pipeline.program();
+//                ShaderMap map = irisPipeline.getShaderMap();
+//                if (prog == map.getShader(ShaderKey.SHADOW_SODIUM_TERRAIN_CUTOUT)) {
+//                    GlStateManager._enableCull();
+//                } else if (prog == map.getShader(ShaderKey.SHADOW_SODIUM_TERRAIN_SOLID) && cullState == ShadowBackFaceCullingState.TERRAIN) {
+//                    GlStateManager._enableCull();
+//                }
+//            }
+//        }
+//    }
 }

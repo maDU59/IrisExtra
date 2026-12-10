@@ -10,14 +10,14 @@ import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(value = ShadowRenderer.class, remap = false)
 public class ShadowRendererMixin {
-    @WrapOperation(
-            method = "renderShadows",
-            at = @At(
-                    value = "INVOKE",
-                    target = "Lcom/mojang/renderpearl/backend/opengl/GlStateManager;_disableCull()V"
-            )
-    )
-    public void irisextra$disableCull(Operation<Void> original) {
-        if(SettingsManager.SHADOW_BACK_FACE_CULLING.getValue() == ShadowBackFaceCullingState.DISABLED) original.call();
-    }
+//    @WrapOperation(
+//            method = "renderShadowPass",
+//            at = @At(
+//                    value = "INVOKE",
+//                    target = "Lcom/mojang/renderpearl/backend/opengl/GlStateManager;_disableCull()V"
+//            )
+//    )
+//    public void irisextra$disableCull(Operation<Void> original) {
+//        if(SettingsManager.SHADOW_BACK_FACE_CULLING.getValue() == ShadowBackFaceCullingState.DISABLED) original.call();
+//    }
 }

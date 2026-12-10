@@ -4,10 +4,10 @@ plugins {
 }
 
 dependencies {
-    compileOnly "net.caffeinemc:sodium-neoforge-api:0.9.2+mc26.3"
-    implementation "net.caffeinemc:sodium-neoforge:0.9.2+mc26.3"
-    implementation "net.caffeinemc:sodium-neoforge-mod:0.9.2+mc26.3"
-    implementation "maven.modrinth:iris:1.11.7+26.3-neoforge"
+    compileOnly "net.caffeinemc:sodium-neoforge-api:${sodium_version}+mc${minecraft_version}"
+    implementation "net.caffeinemc:sodium-neoforge:${sodium_version}+mc${minecraft_version}"
+    implementation "net.caffeinemc:sodium-neoforge-mod:${sodium_version}+mc${minecraft_version}"
+    implementation "maven.modrinth:iris:${iris_version}+${minecraft_version}-neoforge"
 }
 
 neoForge {

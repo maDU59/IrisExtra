@@ -6,6 +6,7 @@ import fr.madu59.irisextra.client.defines.CustomDefineRegistry;
 import net.irisshaders.iris.gl.shader.StandardMacros;
 import net.irisshaders.iris.helpers.StringPair;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
@@ -13,8 +14,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import java.util.ArrayList;
 import java.util.List;
 
+@Pseudo
 @Mixin(value = StandardMacros.class, remap = false)
-public class StandardMacrosMixin {
+public abstract class StandardMacrosMixin {
 
     @Inject(method = "createStandardEnvironmentDefines", at = @At("RETURN"), cancellable = true)
     private static void irisextra$injectCustomDefines(CallbackInfoReturnable<ImmutableList<StringPair>> cir) {

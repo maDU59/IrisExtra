@@ -6,8 +6,10 @@ import fr.madu59.irisextra.client.config.SettingsManager;
 import fr.madu59.irisextra.client.culling.ShadowBackFaceCullingState;
 import net.irisshaders.iris.backend.PipelineState;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
 
+@Pseudo
 @Mixin(value = PipelineState.class, remap = false)
 public abstract class PipelineStateMixin {
     @ModifyReturnValue(method = "cull", at = @At("RETURN"))

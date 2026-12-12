@@ -23,7 +23,7 @@ public class SettingsManager {
 
     private static final Runnable EMPTY_ACTION = () -> {};
     private static final Runnable RELOAD_CHUNKS_ACTION = () -> {
-        Minecraft.getInstance().levelExtractor.allChanged();
+        Minecraft.getInstance().levelRenderer.allChanged();
     };
 
     public static Option<ShadowBackFaceCullingState> SHADOW_BACK_FACE_CULLING = loadOptionWithDefaults("shadow_back_face_culling",

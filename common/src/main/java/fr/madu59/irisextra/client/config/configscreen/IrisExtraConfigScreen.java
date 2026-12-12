@@ -27,7 +27,7 @@ public class IrisExtraConfigScreen extends Screen {
         list.slider(SettingsManager.SHADOW_CACHING_FRAMES).range(0,8).step(1).build();
 
         Button doneButton = Button.builder(Component.translatable("irisextra.config.done"), b -> {
-            this.minecraft.gui.setScreen(this.parent);
+            this.minecraft.setScreen(this.parent);
             SettingsManager.saveSettings();
         }).bounds(this.width / 2 - 50, this.height - 30, 100, 20).build();
 
@@ -37,7 +37,7 @@ public class IrisExtraConfigScreen extends Screen {
 
     @Override
     public void onClose() {
-        this.minecraft.gui.setScreen(this.parent);
+        this.minecraft.setScreen(this.parent);
         SettingsManager.saveSettings();
     }
 

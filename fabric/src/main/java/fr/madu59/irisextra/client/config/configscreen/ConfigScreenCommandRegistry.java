@@ -11,7 +11,7 @@ public class ConfigScreenCommandRegistry {
             dispatcher.register(
                 literal("irisExtraConfig")
                     .executes(context -> {
-                        Minecraft.getInstance().execute(() -> Minecraft.getInstance().gui.setScreen(new IrisExtraConfigScreen(null)));
+                        Minecraft.getInstance().execute(() -> Minecraft.getInstance().setScreen(new IrisExtraConfigScreen(null)));
                         return 1;
                     })
             );

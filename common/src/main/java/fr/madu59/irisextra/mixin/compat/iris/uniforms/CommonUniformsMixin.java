@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = CommonUniforms.class, remap = false)
 public class CommonUniformsMixin {
     @Inject(method = "addNonDynamicUniforms", at = @At("RETURN"))
-    private static void uniforms$register(UniformHolder uniforms, IdMap idMap, PackDirectives directives, FrameUpdateNotifier updateNotifier, CallbackInfo ci) {
+    private static void irisextra$register(UniformHolder uniforms, IdMap idMap, PackDirectives directives, FrameUpdateNotifier updateNotifier, CallbackInfo ci) {
         if(SettingsManager.CUSTOM_DEFINES_AND_UNIFORMS.getValue()) CustomUniformRegistry.applyTo(uniforms);
     }
 }

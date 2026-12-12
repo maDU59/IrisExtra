@@ -17,7 +17,7 @@ import java.util.List;
 public class StandardMacrosMixin {
 
     @Inject(method = "createStandardEnvironmentDefines", at = @At("RETURN"), cancellable = true)
-    private static void injectCustomDefines(CallbackInfoReturnable<ImmutableList<StringPair>> cir) {
+    private static void irisextra$injectCustomDefines(CallbackInfoReturnable<ImmutableList<StringPair>> cir) {
         if(!SettingsManager.CUSTOM_DEFINES_AND_UNIFORMS.getValue()) return;
         ImmutableList<StringPair> originalDefines = cir.getReturnValue();
 

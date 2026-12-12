@@ -31,16 +31,16 @@ public abstract class ShadowRendererMixin implements ShadowCacheAccess {
     private static float getShadowAngle() { throw new AssertionError(); }
 
     @Unique
-    private int cache$frames = Integer.MAX_VALUE;
+    private int irisextra$frames = Integer.MAX_VALUE;
 
     @Unique
-    private float cache$angle, cache$bx, cache$by, cache$bz;
+    private float irisextra$angle, irisextra$bx, irisextra$by, irisextra$bz;
 
     @Unique
-    private boolean cache$update = true;
+    private boolean irisextra$update = true;
 
     @Override
-    public boolean cache$shouldUpdate() {
+    public boolean irisextra$shouldUpdate() {
         Vector3d cam = CameraUniforms.getUnshiftedCameraPosition();
         float bx = 0;
         float by = 0;
@@ -51,26 +51,26 @@ public abstract class ShadowRendererMixin implements ShadowCacheAccess {
             bz = (float) cam.z - ((float) cam.z % this.intervalSize);
         }
         float angle = getShadowAngle();
-        float dAngle = Math.abs(angle - cache$angle);
+        float dAngle = Math.abs(angle - irisextra$angle);
 
-        boolean shoudUpdateShadow = this.intervalSize == 0.0f || cache$frames >= SettingsManager.SHADOW_CACHING_FRAMES.getValue() || bx != cache$bx || by != cache$by || bz != cache$bz || dAngle > 0.001f || this.targets.isFullClearRequired();
+        boolean shoudUpdateShadow = this.intervalSize == 0.0f || irisextra$frames >= SettingsManager.SHADOW_CACHING_FRAMES.getValue() || bx != irisextra$bx || by != irisextra$by || bz != irisextra$bz || dAngle > 0.001f || this.targets.isFullClearRequired();
 
         if (shoudUpdateShadow) {
-            cache$frames = 0;
-            cache$angle = angle;
-            cache$bx = bx;
-            cache$by = by;
-            cache$bz = bz;
+            irisextra$frames = 0;
+            irisextra$angle = angle;
+            irisextra$bx = bx;
+            irisextra$by = by;
+            irisextra$bz = bz;
         }
-        else cache$frames++;
+        else irisextra$frames++;
 
-        cache$update = shoudUpdateShadow;
+        irisextra$update = shoudUpdateShadow;
 
-        return cache$update;
+        return irisextra$update;
     }
 
     @Inject(method = "renderShadows", at = @At("HEAD"), cancellable = true)
-    private void cache$skip(LevelRendererAccessor levelRenderer, Camera playerCamera, CameraRenderState renderState, CallbackInfo ci) {
-        if (!cache$update) ci.cancel();
+    private void irisextra$skip(LevelRendererAccessor levelRenderer, Camera playerCamera, CameraRenderState renderState, CallbackInfo ci) {
+        if (!irisextra$update) ci.cancel();
     }
 }

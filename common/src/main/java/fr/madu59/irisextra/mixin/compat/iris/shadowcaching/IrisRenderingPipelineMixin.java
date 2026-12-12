@@ -18,8 +18,8 @@ public abstract class IrisRenderingPipelineMixin {
     private ShadowRenderer shadowRenderer;
 
     @ModifyExpressionValue(method = "beginLevelRendering", at = @At(value = "FIELD", opcode = Opcodes.GETFIELD, ordinal = 0, target = "Lnet/irisshaders/iris/pipeline/IrisRenderingPipeline;shadowRenderTargets:Lnet/irisshaders/iris/shadows/ShadowRenderTargets;"))
-    private ShadowRenderTargets cache$gateShadowClears(ShadowRenderTargets original) {
-        if (this.shadowRenderer != null && !((ShadowCacheAccess) this.shadowRenderer).cache$shouldUpdate()) {
+    private ShadowRenderTargets irisextra$gateShadowClears(ShadowRenderTargets original) {
+        if (this.shadowRenderer != null && !((ShadowCacheAccess) this.shadowRenderer).irisextra$shouldUpdate()) {
             return null;
         }
         return original;

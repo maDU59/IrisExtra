@@ -1,0 +1,4 @@
+accessWidener	v1	official
+
+accessible class com/mojang/renderpearl/backend/opengl/GlRenderPass
+accessible field com/mojang/renderpearl/backend/opengl/GlRenderPass pipeline Lcom/mojang/renderpearl/backend/opengl/GlRenderPipeline;

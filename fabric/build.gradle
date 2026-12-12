@@ -1,13 +1,18 @@
 plugins {
     id 'multiloader-loader'
     id 'net.fabricmc.fabric-loom'
+    id 'me.modmuss50.mod-publish-plugin' version '2.0.0'
 }
 dependencies {
     minecraft("com.mojang:minecraft:${minecraft_version}")
     implementation("net.fabricmc:fabric-loader:${fabric_loader_version}")
     implementation("net.fabricmc.fabric-api:fabric-api:${fabric_version}")
 
-    // implementation("maven.modrinth:lootr:HegkPUoM")
+    implementation "maven.modrinth:modmenu:${modmenu_version}"
+
+    compileOnly "net.caffeinemc:sodium-fabric-api:${sodium_version}+mc${minecraft_version}"
+    implementation "net.caffeinemc:sodium-fabric:${sodium_version}+mc${minecraft_version}"
+    implementation "maven.modrinth:iris:${iris_version}+${minecraft_version}-fabric"
 }
 
 loom {
@@ -47,5 +52,42 @@ sourceSets.configureEach {
                 attribute(loaderAttribute, 'fabric')
             }
         }
+    }
+}
+
+publishMods {
+    file = jar.archiveFile
+    changelog = providers.fileContents(rootProject.layout.projectDirectory.file("CHANGELOG.md")).asText.get()
+    type = STABLE
+    version = project.version
+    modLoaders.add("fabric")
+    modLoaders.add("quilt")
+
+    curseforge {
+        displayName = file.map { it.asFile.name }
+        projectId = project.curseforge_id
+        accessToken = providers.environmentVariable("CURSEFORGE_TOKEN")
+        changelogType = "markdown"
+
+        minecraftVersionRange {
+            start = "26.3"
+            end = "26.3"
+        }
+
+        client = true
+        server = false
+        requires("fabric-api")
+    }
+    modrinth {
+        displayName = "Iris Extra $project.version"
+        projectId = project.modrinth_id
+        accessToken = providers.environmentVariable("MODRINTH_TOKEN")
+
+        minecraftVersionRange {
+            start = "26.3"
+            end = "26.3"
+        }
+
+        requires("fabric-api")
     }
 }

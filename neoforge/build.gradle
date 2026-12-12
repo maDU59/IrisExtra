@@ -1,6 +1,7 @@
 plugins {
     id 'multiloader-loader'
     id 'net.neoforged.moddev'
+    id 'me.modmuss50.mod-publish-plugin' version '2.0.0'
 }
 
 dependencies {
@@ -63,6 +64,38 @@ sourceSets.configureEach {
             attributes {
                 attribute(loaderAttribute, 'neoforge')
             }
+        }
+    }
+}
+
+publishMods {
+    file = jar.archiveFile
+    changelog = providers.fileContents(rootProject.layout.projectDirectory.file("CHANGELOG.md")).asText.get()
+    type = STABLE
+    version = project.version
+    modLoaders.add("neoforge")
+
+    curseforge {
+        displayName = file.map { it.asFile.name }
+        projectId = project.curseforge_id
+        accessToken = providers.environmentVariable("CURSEFORGE_TOKEN")
+
+        minecraftVersionRange {
+            start = "26.4"
+            end = "26.4"
+        }
+
+        client = true
+        server = false
+    }
+    modrinth {
+        displayName = "Iris Extra $project.version"
+        projectId = project.modrinth_id
+        accessToken = providers.environmentVariable("MODRINTH_TOKEN")
+
+        minecraftVersionRange {
+            start = "26.4"
+            end = "26.4"
         }
     }
 }

@@ -11,17 +11,27 @@
         "sources": "https://github.com/maDU59/ModdedFix"
     },
     "license": "${license}",
-    "icon": "${mod_id}.png",
+    "icon": "assets/${mod_id}/icon.png",
     "environment": "*",
     "entrypoints": {
         "main": [
-            "fr.madu59.moddedfix.ModdedFix"
+            "fr.madu59.${mod_id}.IrisExtraFabric"
+        ],
+        "client": [
+            "fr.madu59.${mod_id}.client.IrisExtraClientFabric"
+        ],
+        "modmenu": [
+            "fr.madu59.${mod_id}.client.config.configscreen.ModMenuIntegration"
+        ],
+        "sodium:config_api_user": [
+            "fr.madu59.${mod_id}.client.config.configscreen.SodiumIntegrationFabric"
         ]
     },
     "mixins": [
         "${mod_id}.mixins.json",
         "${mod_id}.fabric.mixins.json"
     ],
+    "accessWidener": "${mod_id}.accesswidener",
     "depends": {
         "fabricloader": ">=${fabric_loader_version}",
         "fabric-api": "*",

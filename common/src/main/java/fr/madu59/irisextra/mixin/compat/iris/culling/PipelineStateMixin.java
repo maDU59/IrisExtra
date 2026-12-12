@@ -1,7 +1,7 @@
 package fr.madu59.irisextra.mixin.compat.iris.culling;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import fr.madu59.irisextra.client.config.SettingsManager;
 import fr.madu59.irisextra.client.culling.ShadowBackFaceCullingState;
 import net.irisshaders.iris.backend.PipelineState;

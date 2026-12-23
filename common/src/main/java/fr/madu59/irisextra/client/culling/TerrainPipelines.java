@@ -15,10 +15,18 @@ public class TerrainPipelines {
         cutout.add(Identifier.tryParse("sodium:pipeline/terrain_cutout_mipped"));
         cutout.add(Identifier.tryParse("minecraft:pipeline/terrain_cutout"));
         cutout.add(Identifier.tryParse("minecraft:pipeline/terrain_cutout_mipped"));
+        cutout.add(Identifier.tryParse("sodium:pipeline/cutout_terrain"));
+        cutout.add(Identifier.tryParse("sodium:pipeline/cutout_mipped_terrain"));
+        cutout.add(Identifier.tryParse("minecraft:pipeline/cutout_terrain"));
+        cutout.add(Identifier.tryParse("minecraft:pipeline/cutout_mipped_terrain"));
         solid.add(Identifier.tryParse("sodium:pipeline/terrain_solid"));
         solid.add(Identifier.tryParse("sodium:pipeline/terrain_solid_mipped"));
         solid.add(Identifier.tryParse("minecraft:pipeline/terrain_solid"));
         solid.add(Identifier.tryParse("minecraft:pipeline/terrain_solid_mipped"));
+        solid.add(Identifier.tryParse("sodium:pipeline/solid_terrain"));
+        solid.add(Identifier.tryParse("sodium:pipeline/solid_mipped_terrain"));
+        solid.add(Identifier.tryParse("minecraft:pipeline/solid_terrain"));
+        solid.add(Identifier.tryParse("minecraft:pipeline/solid_mipped_terrain"));
     }
 
     public static boolean isSolidOrCutout(Identifier pipeline){

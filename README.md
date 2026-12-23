@@ -6,7 +6,7 @@ Iris Extra is a mod that aims to add additional features to Iris as well as back
 
 | Feature                                                          | Description                                                                                                             | Version           | Credits | Toggleable |
 |------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------|-------------------|---------|------------|
-| Shadow Culling                                                   | Allows for back face culling to be enabled for shadows, which can improve performance and visuals in some cases         | All               | maDU59_ | ✅         |
+| Shadow Culling                                                   | Enables back face culling when rendering shadows, which can improve performance and visuals in some cases               | All               | maDU59_ | ✅         |
 | Shadow Caching                                                   | Adds shadow caching, allowing the user to choose how often the shadow map is updated to improve performance             | All               | maDU59_ | ✅         |
 | Shadow Optimization                                              | Adds optimizations from [Faster Iris Shadow Mapper](https://modrinth.com/mod/fism) to improve performance               | 1.21.11 and older | maDU59_ | ✅         |
 | Custom Defines                                                   | Adds custom defines so that shaders can improve mod compatibility, mods can use the provided API to register their owns | All               | maDU59_ | ✅         |

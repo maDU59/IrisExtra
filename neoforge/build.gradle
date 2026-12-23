@@ -8,7 +8,7 @@ dependencies {
     compileOnly "net.caffeinemc:sodium-neoforge-api:${sodium_version}+mc${minecraft_version}"
     implementation "net.caffeinemc:sodium-neoforge:${sodium_version}+mc${minecraft_version}"
     implementation "net.caffeinemc:sodium-neoforge-mod:${sodium_version}+mc${minecraft_version}"
-    implementation "maven.modrinth:iris:${iris_version}+${minecraft_version}-neoforge"
+    implementation "maven.modrinth:iris:${iris_version}+${minecraft_version}.1-neoforge"
 }
 
 neoForge {

@@ -8,6 +8,9 @@ dependencies {
     compileOnly "net.caffeinemc:sodium-neoforge-api:${sodium_version}+mc${minecraft_version}"
     implementation "net.caffeinemc:sodium-neoforge:${sodium_version}+mc${minecraft_version}"
     implementation "net.caffeinemc:sodium-neoforge-mod:${sodium_version}+mc${minecraft_version}"
+
+    implementation 'io.github.douira:glsl-transformer:3.0.0-pre3'
+    runtimeOnly 'org.anarres:jcpp:1.4.14'
     implementation "maven.modrinth:iris:${iris_version}+${minecraft_version}-neoforge"
 }
 
@@ -85,8 +88,8 @@ publishMods {
         accessToken = providers.environmentVariable("CURSEFORGE_TOKEN")
 
         minecraftVersionRange {
-            start = "26.1"
-            end = "26.1.2"
+            start = "1.21.11"
+            end = "1.21.11"
         }
 
         client = true
@@ -98,8 +101,8 @@ publishMods {
         accessToken = providers.environmentVariable("MODRINTH_TOKEN")
 
         minecraftVersionRange {
-            start = "26.1"
-            end = "26.1.2"
+            start = "1.21.11"
+            end = "1.21.11"
         }
     }
 }

@@ -4,6 +4,7 @@
   "irisextra.config.value.shadow_back_face_culling": "Shadow Back Face Culling",
   "irisextra.config.value.custom_defines_and_uniforms": "Custom Defines And Uniforms",
   "irisextra.config.value.shadow_caching_frames": "Shadow Caching Frames",
+  "irisextra.config.value.shadow_mapping_optimization": "Shadow Mapping Optimization",
 
   "irisextra.config.value.true": "Enabled",
   "irisextra.config.value.false": "Disabled",

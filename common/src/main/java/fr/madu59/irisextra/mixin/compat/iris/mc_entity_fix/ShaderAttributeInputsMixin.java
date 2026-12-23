@@ -14,13 +14,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.List;
 
-@Mixin(ShaderAttributeInputs.class)
+@Mixin(value = ShaderAttributeInputs.class, remap = false)
 public abstract class ShaderAttributeInputsMixin implements ShaderAttributeInputsExt {
     @Unique
-    private int moddedfix$entityComponents = 0;
+    private int irisextra$entityComponents = 0;
 
     @Inject(method = "<init>", at = @At("TAIL"))
-    public void moddedfix$init(VertexFormat format, boolean isFullbright, boolean isLines, boolean glint, boolean text, boolean ie, CallbackInfo ci) {
+    public void irisextra$init(VertexFormat format, boolean isFullbright, boolean isLines, boolean glint, boolean text, boolean ie, CallbackInfo ci) {
         List<String> names = format.getElementAttributeNames();
         List<VertexFormatElement> elements = format.getElements();
         for (int index = 0; index < names.size(); index++) {
@@ -32,24 +32,24 @@ public abstract class ShaderAttributeInputsMixin implements ShaderAttributeInput
             }
 
             if ("mc_Entity".equals(name)) {
-                moddedfix$entityComponents = element.count();
+                irisextra$entityComponents = element.count();
             }
         }
     }
 
     @Inject(method = "hashCode", at = @At("RETURN"), cancellable = true)
-    private void moddedfix$hashCode(CallbackInfoReturnable<Integer> cir, @Local(ordinal = 0) int prime) {
-        cir.setReturnValue(prime * cir.getReturnValue() + moddedfix$entityComponents);
+    private void irisextra$hashCode(CallbackInfoReturnable<Integer> cir, @Local(ordinal = 0) int prime) {
+        cir.setReturnValue(prime * cir.getReturnValue() + irisextra$entityComponents);
     }
 
     @Inject(method = "equals", at = @At("RETURN"), cancellable = true)
-    private void moddedfix$equals(Object obj, CallbackInfoReturnable<Boolean> cir){
+    private void irisextra$equals(Object obj, CallbackInfoReturnable<Boolean> cir){
         if(!cir.getReturnValue() || obj == this) return;
-        cir.setReturnValue(moddedfix$entityComponents == ((ShaderAttributeInputsExt)obj).moddedfix$getEntityComponents());
+        cir.setReturnValue(irisextra$entityComponents == ((ShaderAttributeInputsExt)obj).irisextra$getEntityComponents());
     }
 
     @Override
-    public int moddedfix$getEntityComponents() {
-        return moddedfix$entityComponents;
+    public int irisextra$getEntityComponents() {
+        return irisextra$entityComponents;
     }
 }

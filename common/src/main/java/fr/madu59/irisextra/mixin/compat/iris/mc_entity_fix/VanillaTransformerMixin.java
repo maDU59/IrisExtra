@@ -12,10 +12,10 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(VanillaTransformer.class)
+@Mixin(value = VanillaTransformer.class, remap = false)
 public abstract class VanillaTransformerMixin {
     @Inject(method = "transform", at = @At(value = "INVOKE", target = "Lio/github/douira/glsl_transformer/ast/query/Root;rename(Ljava/lang/String;Ljava/lang/String;)Z", ordinal = 0))
-    private static void moddedfix$onTransform(ASTParser t, TranslationUnit tree, Root root, VanillaParameters parameters, CallbackInfo ci) {
-        Transformer.patchIntegerAttribute(t, tree, root, "mc_Entity", "iris_Entity", ((ShaderAttributeInputsExt) parameters.inputs).moddedfix$getEntityComponents());
+    private static void irisextra$onTransform(ASTParser t, TranslationUnit tree, Root root, VanillaParameters parameters, CallbackInfo ci) {
+        Transformer.patchIntegerAttribute(t, tree, root, "mc_Entity", "iris_Entity", ((ShaderAttributeInputsExt) parameters.inputs).irisextra$getEntityComponents());
     }
 }

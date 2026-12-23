@@ -29,6 +29,7 @@ public class SodiumIntegration {
                 .addOption(createEnumOption(builder, SettingsManager.SHADOW_BACK_FACE_CULLING, ShadowBackFaceCullingState.class))
                 .addOption(createBooleanOption(builder, SettingsManager.CUSTOM_DEFINES_AND_UNIFORMS))
                 .addOption(createIntegerOption(builder, SettingsManager.SHADOW_CACHING_FRAMES, 0, 8, 1))
+                .addOption(createBooleanOption(builder, SettingsManager.SHADOW_MAPPING_OPTIMIZATION))
             )
         );
     }

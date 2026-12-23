@@ -1,14 +1,10 @@
 package fr.madu59.irisextra.mixin.compat.iris.shadowcaching;
 
-import fr.madu59.irisextra.client.config.SettingsManager;
-import fr.madu59.irisextra.client.shadowcaching.ShadowCacheAccess;
-import net.irisshaders.iris.mixin.LevelRendererAccessor;
-import net.irisshaders.iris.shadows.ShadowRenderTargets;
-import net.irisshaders.iris.shadows.ShadowRenderer;
-import net.irisshaders.iris.uniforms.CameraUniforms;
-import net.minecraft.client.Camera;
-import net.minecraft.client.renderer.state.level.CameraRenderState;
 import org.joml.Vector3d;
+
+import net.minecraft.client.Camera;
+import net.minecraft.client.renderer.state.CameraRenderState;
+
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -16,6 +12,14 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+import fr.madu59.irisextra.client.config.SettingsManager;
+import fr.madu59.irisextra.client.shadowcaching.ShadowCacheAccess;
+
+import net.irisshaders.iris.mixin.LevelRendererAccessor;
+import net.irisshaders.iris.shadows.ShadowRenderTargets;
+import net.irisshaders.iris.shadows.ShadowRenderer;
+import net.irisshaders.iris.uniforms.CameraUniforms;
 
 @Mixin(value = ShadowRenderer.class, remap = false)
 public abstract class ShadowRendererMixin implements ShadowCacheAccess {

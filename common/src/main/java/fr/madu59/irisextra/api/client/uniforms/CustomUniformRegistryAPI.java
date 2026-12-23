@@ -173,9 +173,9 @@ public class CustomUniformRegistryAPI {
      * @param supplier  the supplier providing the {@link Matrix3fc} value
      * @since 1.0.0
      */
-    public static void matrix3Uniform(String name, UniformUpdateFrequency frequency, Supplier<Matrix3fc> supplier) {
-        CustomUniformRegistry.matrix3Uniform(name, frequency, supplier);
-    }
+//    public static void matrix3Uniform(String name, UniformUpdateFrequency frequency, Supplier<Matrix3fc> supplier) {
+//        CustomUniformRegistry.matrix3Uniform(name, frequency, supplier);
+//    }
 
     /**
      * Registers a matrix uniform populated from a raw float array.

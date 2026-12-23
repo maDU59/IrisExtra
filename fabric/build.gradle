@@ -12,11 +12,15 @@ dependencies {
     modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
 
-    implementation "maven.modrinth:modmenu:${modmenu_version}"
+    modImplementation "maven.modrinth:modmenu:${modmenu_version}"
 
-    compileOnly "net.caffeinemc:sodium-fabric-api:${sodium_version}+mc${minecraft_version}"
-    implementation "net.caffeinemc:sodium-fabric:${sodium_version}+mc${minecraft_version}"
-    implementation "maven.modrinth:iris:${iris_version}+${minecraft_version}-fabric"
+    modCompileOnly "net.caffeinemc:sodium-fabric-api:${sodium_version}+mc${minecraft_version}"
+    modImplementation "net.caffeinemc:sodium-fabric:${sodium_version}+mc${minecraft_version}"
+
+    compileOnly 'io.github.douira:glsl-transformer:3.0.0-pre3'
+    localRuntime 'org.anarres:jcpp:1.4.14'
+    localRuntime 'io.github.douira:glsl-transformer:3.0.0-pre3'
+    modImplementation "maven.modrinth:iris:${iris_version}+${minecraft_version}-fabric"
 }
 
 loom {
@@ -71,7 +75,7 @@ loom.remapConfigurations.configureEach {
 }
 
 publishMods {
-    file = jar.archiveFile
+    file = remapJar.archiveFile
     changelog = providers.fileContents(rootProject.layout.projectDirectory.file("CHANGELOG.md")).asText.get()
     type = STABLE
     version = project.version
@@ -85,8 +89,8 @@ publishMods {
         changelogType = "markdown"
 
         minecraftVersionRange {
-            start = "26.1"
-            end = "26.1.2"
+            start = "1.21.11"
+            end = "1.21.11"
         }
 
         client = true
@@ -99,8 +103,8 @@ publishMods {
         accessToken = providers.environmentVariable("MODRINTH_TOKEN")
 
         minecraftVersionRange {
-            start = "26.1"
-            end = "26.1.2"
+            start = "1.21.11"
+            end = "1.21.11"
         }
 
         requires("fabric-api")

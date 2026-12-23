@@ -1,7 +1,6 @@
 package fr.madu59.irisextra.client.uniforms;
 
 import fr.madu59.irisextra.api.client.defines.CustomDefineRegistryAPI;
-import fr.madu59.irisextra.client.defines.CustomDefineRegistry;
 import net.irisshaders.iris.gl.uniform.FloatSupplier;
 import net.irisshaders.iris.gl.uniform.UniformHolder;
 import net.irisshaders.iris.gl.uniform.UniformType;
@@ -85,10 +84,10 @@ public final class CustomUniformRegistry {
         CustomDefineRegistryAPI.registerDefine("CUSTOM_UNIFORM_" + name.toUpperCase() + "_REGISTERED");
     }
 
-    public static void matrix3Uniform(String name, UniformUpdateFrequency frequency, Supplier<Matrix3fc> supplier) {
-        REGISTRATIONS.add(holder -> holder.uniformMatrix3(frequency, name, supplier));
-        CustomDefineRegistryAPI.registerDefine("CUSTOM_UNIFORM_" + name.toUpperCase() + "_REGISTERED");
-    }
+//    public static void matrix3Uniform(String name, UniformUpdateFrequency frequency, Supplier<Matrix3fc> supplier) {
+//        REGISTRATIONS.add(holder -> holder.uniformMatrix3(frequency, name, supplier));
+//        CustomDefineRegistryAPI.registerDefine("CUSTOM_UNIFORM_" + name.toUpperCase() + "_REGISTERED");
+//    }
 
     public static void matrixFromArrayUniform(String name, UniformUpdateFrequency frequency, Supplier<float[]> supplier) {
         REGISTRATIONS.add(holder -> holder.uniformMatrixFromArray(frequency, name, supplier));

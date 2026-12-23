@@ -21,11 +21,13 @@ dependencies {
     // Fabric and NeoForge both bundle MixinExtras, so it is safe to use it in common
     compileOnly(annotationProcessor('io.github.llamalad7:mixinextras-common:0.5.3'))
 
-    compileOnly "maven.modrinth:modmenu:${modmenu_version}"
+    modCompileOnly "maven.modrinth:modmenu:${modmenu_version}"
 
-    compileOnly "net.caffeinemc:sodium-fabric-api:${sodium_version}+mc${minecraft_version}"
-    compileOnly "net.caffeinemc:sodium-fabric:${sodium_version}+mc${minecraft_version}"
-    compileOnly "maven.modrinth:iris:${iris_version}+${minecraft_version}-fabric"
+    modCompileOnly "net.caffeinemc:sodium-fabric-api:${sodium_version}+mc${minecraft_version}"
+    modCompileOnly "net.caffeinemc:sodium-fabric:${sodium_version}+mc${minecraft_version}"
+
+    compileOnly "io.github.douira:glsl-transformer:3.0.0-pre3"
+    modCompileOnly "maven.modrinth:iris:${iris_version}+${minecraft_version}-fabric"
 }
 
 configurations {

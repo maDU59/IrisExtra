@@ -44,6 +44,12 @@ public class SettingsManager {
             EMPTY_ACTION
     );
 
+    public static Option<Boolean> SHADOW_MAPPING_OPTIMIZATION = loadOptionWithDefaults("shadow_mapping_optimization",
+            "irisextra.config.value.shadow_mapping_optimization",
+            true,
+            EMPTY_ACTION
+    );
+
     public static void saveSettings() {
         Map<String, String> map = toMap(ALL_OPTIONS.values());
         Set<Runnable> actions = new HashSet<Runnable>();

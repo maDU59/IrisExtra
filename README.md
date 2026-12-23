@@ -1,6 +1,6 @@
 # Iris Extra
 
-Iris Extra is a mod that aims to add additional features to Iris as well as backport fixes and improvements to older versions.
+Iris Extra is an add-on mod that aims to add additional features to Iris, performance improvements and backported fixes to older versions of Iris.
 
 ## Features:
 
@@ -13,3 +13,12 @@ Iris Extra is a mod that aims to add additional features to Iris as well as back
 | Custom Uniforms                                                  | Adds custom uniforms so that shaders can access more data, mods can use the provided API to register their owns         | All               | maDU59_ | ✅         |
 | Backports [#3328](https://github.com/IrisShaders/Iris/pull/3328) | Fixes wrong VertexFormatElement of at_midBlock for the vanilla terrain format                                           | 1.21.11 and older | fayer3  | ❌         |
 | Backports [#3328](https://github.com/IrisShaders/Iris/pull/3328) | Fix mc_Entity being zero on the vanilla and core shader paths                                                           | 1.21.11 and older | wVibzz  | ❌         |
+
+---
+
+## Showcase
+
+### Shadow Culling
+Back face culling during shadow rendering skips unnecessary geometry facing away from the light source, improving FPS and fixing some visual artifacts on cutout terrain.
+
+![Shadow Culling Example](https://cdn.modrinth.com/data/dcTxz7he/images/24c536ee1d8e6818d0fee465314f4b91c7325083.gif)

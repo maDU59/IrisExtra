@@ -2,16 +2,20 @@ package fr.madu59.irisextra.mixin.compat.iris.culling;
 
 import com.mojang.blaze3d.opengl.GlStateManager;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
-import fr.madu59.irisextra.client.config.SettingsManager;
-import fr.madu59.irisextra.client.culling.ShadowBackFaceCullingState;
-import net.irisshaders.iris.shadows.ShadowRenderingState;
-import org.jspecify.annotations.Nullable;
+
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+import fr.madu59.irisextra.client.config.SettingsManager;
+import fr.madu59.irisextra.client.culling.ShadowBackFaceCullingState;
+import fr.madu59.irisextra.client.culling.TerrainPipelines;
+
+import net.irisshaders.iris.shadows.ShadowRenderingState;
+import org.jspecify.annotations.Nullable;
 
 @Mixin(targets = "com.mojang.blaze3d.opengl.GlCommandEncoder", remap = false)
 public abstract class GlCommandEncoderMixin {
@@ -32,10 +36,6 @@ public abstract class GlCommandEncoderMixin {
 
         ShadowBackFaceCullingState mode = SettingsManager.SHADOW_BACK_FACE_CULLING.getValue();
         if (mode == ShadowBackFaceCullingState.DISABLED) return;
-
-        if (!pipeline.getLocation().getNamespace().contains("sodium")) return;
-        if (pipeline.getColorTargetState().blendFunction().isPresent()) return;
-        boolean cutout = pipeline.getShaderDefines().asSourceDirectives().contains("CUTOUT");
-        if (cutout || mode == ShadowBackFaceCullingState.TERRAIN) GlStateManager._enableCull();
+        if ((mode == ShadowBackFaceCullingState.TERRAIN && TerrainPipelines.isSolidOrCutout(pipeline)) || TerrainPipelines.isCutout(pipeline)) GlStateManager._enableCull();
     }
 }

@@ -1,6 +1,7 @@
 plugins {
     id 'multiloader-loader'
     id 'fabric-loom'
+    id 'me.modmuss50.mod-publish-plugin' version '2.0.0'
 }
 dependencies {
     minecraft("com.mojang:minecraft:${minecraft_version}")
@@ -11,19 +12,15 @@ dependencies {
     modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
 
-    // modImplementation("maven.modrinth:lootr:efKMR8nl")
-    modRuntimeOnly("maven.modrinth:cloth-config:21.11.153+fabric")
+    implementation "maven.modrinth:modmenu:${modmenu_version}"
 
-    localRuntime 'org.anarres:jcpp:1.4.14'
-    implementation 'io.github.douira:glsl-transformer:3.0.0-pre3'
-    modImplementation("maven.modrinth:sodium:mc1.21.11-0.8.14-fabric")
-    modImplementation("maven.modrinth:iris:1.10.8+1.21.11-fabric")
-    modRuntimeOnly("maven.modrinth:fwa:7DjxuDWs")
-    modCompileOnly("maven.modrinth:enderscape:3cYKvu3m")
+    compileOnly "net.caffeinemc:sodium-fabric-api:${sodium_version}+mc${minecraft_version}"
+    implementation "net.caffeinemc:sodium-fabric:${sodium_version}+mc${minecraft_version}"
+    implementation "maven.modrinth:iris:${iris_version}+${minecraft_version}-fabric"
 }
 
 loom {
-    def aw = project(':common').file("src/main/resources/${mod_id}.accesswidener")
+    def aw = project(':common').file("src/main/resources/${mod_id}.classtweaker")
     if (aw.exists()) {
         accessWidenerPath.set(aw)
     }
@@ -70,5 +67,42 @@ loom.remapConfigurations.configureEach {
         attributes {
             attribute(loaderAttribute, 'fabric')
         }
+    }
+}
+
+publishMods {
+    file = jar.archiveFile
+    changelog = providers.fileContents(rootProject.layout.projectDirectory.file("CHANGELOG.md")).asText.get()
+    type = STABLE
+    version = project.version
+    modLoaders.add("fabric")
+    modLoaders.add("quilt")
+
+    curseforge {
+        displayName = file.map { it.asFile.name }
+        projectId = project.curseforge_id
+        accessToken = providers.environmentVariable("CURSEFORGE_TOKEN")
+        changelogType = "markdown"
+
+        minecraftVersionRange {
+            start = "26.1"
+            end = "26.1.2"
+        }
+
+        client = true
+        server = false
+        requires("fabric-api")
+    }
+    modrinth {
+        displayName = "Iris Extra $project.version"
+        projectId = project.modrinth_id
+        accessToken = providers.environmentVariable("MODRINTH_TOKEN")
+
+        minecraftVersionRange {
+            start = "26.1"
+            end = "26.1.2"
+        }
+
+        requires("fabric-api")
     }
 }

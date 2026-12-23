@@ -8,6 +8,7 @@
   ],
   "client": [
     "compat.iris.culling.PipelineStateMixin",
+    "compat.iris.culling.DefaultChunkRendererMixin",
     "compat.iris.defines.StandardMacrosMixin",
     "compat.iris.shadowcaching.ShadowRendererMixin",
     "compat.iris.shadowcaching.IrisRenderingPipelineMixin",

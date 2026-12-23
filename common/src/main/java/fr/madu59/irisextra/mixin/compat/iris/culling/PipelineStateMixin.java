@@ -4,10 +4,13 @@ import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import fr.madu59.irisextra.client.config.SettingsManager;
 import fr.madu59.irisextra.client.culling.ShadowBackFaceCullingState;
+import fr.madu59.irisextra.client.culling.TerrainPipelines;
 import net.irisshaders.iris.backend.PipelineState;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
 
+@Pseudo
 @Mixin(value = PipelineState.class, remap = false)
 public abstract class PipelineStateMixin {
     @ModifyReturnValue(method = "cull", at = @At("RETURN"))
@@ -16,10 +19,6 @@ public abstract class PipelineStateMixin {
 
         ShadowBackFaceCullingState mode = SettingsManager.SHADOW_BACK_FACE_CULLING.getValue();
         if (mode == ShadowBackFaceCullingState.DISABLED) return original;
-
-        if (!pipeline.getLocation().getNamespace().contains("sodium")) return original;
-        if (pipeline.getColorTargetStates().getFirst().blendFunction().isPresent()) return original;
-        boolean cutout = pipeline.getShaderDefines().asSourceDirectives().contains("CUTOUT");
-        return cutout || mode == ShadowBackFaceCullingState.TERRAIN;
+        return (mode == ShadowBackFaceCullingState.TERRAIN && TerrainPipelines.isSolidOrCutout(pipeline)) || TerrainPipelines.isCutout(pipeline);
     }
 }

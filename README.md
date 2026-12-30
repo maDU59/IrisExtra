@@ -1,6 +1,12 @@
 # Iris Extra
 
-Iris Extra is an add-on mod that aims to add additional features to Iris, performance improvements and backported fixes to older versions of Iris.
+Iris Extra is a mod that aims to add additional features to Iris including:
+- New features not in Iris
+- Performance improvements
+- Fixes backported from newer Iris versions
+- Improvements from newer Iris versions
+
+It is compatible and has no overlapping feature with [Iris & Occulus Additions](https://modrinth.com/mod/irisadditions)
 
 ## Features:
 

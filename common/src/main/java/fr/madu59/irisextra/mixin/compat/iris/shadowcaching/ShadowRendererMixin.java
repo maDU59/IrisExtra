@@ -3,7 +3,6 @@ package fr.madu59.irisextra.mixin.compat.iris.shadowcaching;
 import org.joml.Vector3d;
 
 import net.minecraft.client.Camera;
-import net.minecraft.client.renderer.state.CameraRenderState;
 
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.At;
@@ -72,7 +71,7 @@ public abstract class ShadowRendererMixin implements ShadowCacheAccess {
     }
 
     @Inject(method = "renderShadows", at = @At("HEAD"), cancellable = true)
-    private void irisextra$skip(LevelRendererAccessor levelRenderer, Camera playerCamera, CameraRenderState renderState, CallbackInfo ci) {
+    private void irisextra$skip(LevelRendererAccessor levelRenderer, Camera playerCamera, CallbackInfo ci) {
         if (!irisextra$update) ci.cancel();
     }
 }

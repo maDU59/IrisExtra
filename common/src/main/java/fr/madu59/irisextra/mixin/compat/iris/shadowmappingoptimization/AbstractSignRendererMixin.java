@@ -13,7 +13,7 @@ import net.irisshaders.iris.api.v0.IrisApi;
 
 @Mixin(AbstractSignRenderer.class)
 public abstract class AbstractSignRendererMixin {
-    @Inject(method = "submitSignText", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "renderSignText", at = @At("HEAD"), cancellable = true)
     public void irisextra$cancelSignTextRendering(CallbackInfo ci){
         if(SettingsManager.SHADOW_MAPPING_OPTIMIZATION.getValue() && IrisApi.getInstance().isRenderingShadowPass()) ci.cancel();
     }

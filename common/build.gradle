@@ -23,8 +23,8 @@ dependencies {
 
     modCompileOnly "maven.modrinth:modmenu:${modmenu_version}"
 
-    modCompileOnly "net.caffeinemc:sodium-fabric-api:${sodium_version}+mc${minecraft_version}"
-    modCompileOnly "net.caffeinemc:sodium-fabric:${sodium_version}+mc${minecraft_version}"
+    modCompileOnly "net.caffeinemc:sodium-fabric-api:0.8.15+mc1.21.1"
+    modCompileOnly "maven.modrinth:sodium:mc${minecraft_version}-${sodium_version}-fabric"
 
     compileOnly "io.github.douira:glsl-transformer:3.0.0-pre3"
     modCompileOnly "maven.modrinth:iris:${iris_version}+${minecraft_version}-fabric"

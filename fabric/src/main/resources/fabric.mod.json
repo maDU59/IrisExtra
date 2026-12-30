@@ -22,9 +22,6 @@
         ],
         "modmenu": [
             "fr.madu59.${mod_id}.client.config.configscreen.ModMenuIntegration"
-        ],
-        "sodium:config_api_user": [
-            "fr.madu59.${mod_id}.client.config.configscreen.SodiumIntegrationFabric"
         ]
     },
     "mixins": [
